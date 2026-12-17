@@ -142,3 +142,7 @@
 		return $result->fetch_array()[$field];
 	}
 
+	// 2026-11-16 restore the default from <PHP8.1. My code should already check return values (where I don't want it to just continue at least),
+	// don't see the point of modifying everything from inline 'or die' to try { \n $originalline \n } \n catch{ \n whatever error handling makes sense \n }.
+	mysqli_report(MYSQLI_REPORT_OFF);
+
